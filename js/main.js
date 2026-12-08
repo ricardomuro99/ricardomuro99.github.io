@@ -3,12 +3,15 @@ function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expand
 menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Cerrar menú':'Abrir menú');});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 
-// Portafolio: agrega proyectos reales a esta lista.
-const proyectos=[]; // {titulo:'Nombre',categoria:'Residencial',imagen:'assets/proyectos/foto.webp'}
+const proyectos=[{"titulo": "Residencial", "categoria": "Residencial", "imagen": "assets/proyectos/residencial.webp", "nota": "Visualización arquitectónica"}, {"titulo": "Fachada contemporánea", "categoria": "Residencial", "imagen": "assets/proyectos/fachada.webp", "nota": "Visualización arquitectónica"}, {"titulo": "Los Calicantos", "categoria": "Habitacional", "imagen": "assets/proyectos/calicantos.webp", "nota": "Visualización arquitectónica"}, {"titulo": "Laboratorio Automotriz", "categoria": "Industrial", "imagen": "assets/proyectos/laboratorio.webp", "nota": "Visualización arquitectónica"}, {"titulo": "Fraccionamiento Caxcan · Fachada", "categoria": "Residencial", "imagen": "assets/proyectos/caxcan-frente.webp", "nota": "Visualización conceptual con IA"}, {"titulo": "Fraccionamiento Caxcan · Patio", "categoria": "Residencial", "imagen": "assets/proyectos/caxcan-patio.webp", "nota": "Visualización conceptual con IA"}, {"titulo": "Casa Luis Moya", "categoria": "Residencial", "imagen": "assets/proyectos/luis-moya.webp", "nota": "Visualización arquitectónica"}, {"titulo": "Fachada residencial · lámina", "categoria": "Residencial", "imagen": "assets/proyectos/fachada-lamina.webp", "nota": "Visualización arquitectónica"}];
+const planProjects=[{"titulo": "Plano arquitectónico · fondo oscuro", "tipo": "planta", "archivo": "assets/planos/plano-negro.webp", "formato": "imagen", "miniatura": "assets/planos/plano-negro.webp"}, {"titulo": "Lámina arquitectónica", "tipo": "planta", "archivo": "assets/planos/lamina.webp", "formato": "imagen", "miniatura": "assets/planos/lamina.webp"}, {"titulo": "Planta residencial", "tipo": "planta", "archivo": "assets/planos/planta-residencial.webp", "formato": "imagen", "miniatura": "assets/planos/planta-residencial.webp"}, {"titulo": "Casa Lomas de Chapultepec", "tipo": "planta", "archivo": "assets/planos/lomas-de-chapultepec.pdf", "formato": "pdf", "miniatura": "assets/planos/lomas-de-chapultepec.webp"}, {"titulo": "Casa Chalchisco", "tipo": "planta", "archivo": "assets/planos/chalchisco.pdf", "formato": "pdf", "miniatura": "assets/planos/chalchisco.webp"}];
+function photoCard(p, target){const tile=document.createElement('article');tile.className='project-tile';const b=document.createElement('button');b.type='button';b.className='project-visual photo-button';const im=document.createElement('img');im.src=p.imagen||p.miniatura;im.alt=p.titulo;im.loading='lazy';b.append(im);b.addEventListener('click',()=>openPlan({titulo:p.titulo,archivo:p.archivo||p.imagen,formato:p.formato||'imagen',miniatura:p.miniatura}));const c=document.createElement('div');c.className='project-caption';const h=document.createElement('h3');h.textContent=p.titulo;const n=document.createElement('p');n.className='muted';n.textContent=p.nota||p.categoria||'Plano arquitectónico';c.append(h,n);tile.append(b,c);target.append(tile);}
 const projectList=document.querySelector('#project-list');
-const placeholder=['Residencial','Comercial','Remodelación'];
-const sketch='<svg viewBox="0 0 320 200" fill="none" aria-hidden="true"><g stroke="#82796e" stroke-width="1.2"><path d="M35 150 145 90 285 140 170 195Z M35 150V70L145 10 285 60V140 M145 10V90 M35 70 170 120 285 60 M170 120V195 M80 170V90L190 30 M230 160V80"/><path stroke-dasharray="4 5" opacity=".5" d="M10 150H310 M145 0V200 M35 0V200"/></g></svg>';
-(proyectos.length?proyectos:placeholder.map(c=>({titulo:c,categoria:'Próximamente'}))).forEach(p=>{const tile=document.createElement('article');tile.className='project-tile';const visual=document.createElement('div');visual.className='project-visual';if(p.imagen){const img=document.createElement('img');img.src=p.imagen;img.alt=p.titulo;img.loading='lazy';visual.append(img)}else{visual.innerHTML=sketch}const caption=document.createElement('div');caption.className='project-caption';const title=document.createElement('h3');title.textContent=p.titulo;const label=document.createElement('p');label.className='muted';label.textContent=p.categoria;caption.append(title,label);tile.append(visual,caption);projectList.append(tile)});
+function projectRender(filter='Todos'){projectList.replaceChildren();(filter==='Planos'?planProjects:proyectos.filter(p=>filter==='Todos'||filter==='Renders'||p.categoria===filter)).forEach(p=>photoCard(p,projectList));}
+projectRender();document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-project]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));projectRender(b.dataset.project);}));
+proyectos.slice(0,7).forEach(p=>photoCard(p,document.querySelector('#render-list')));
+const before=["assets/images/obra-1.webp", "assets/images/obra-2.webp", "assets/images/obra-3.webp", "assets/images/obra-4.webp"],after=["assets/images/acabado-1.webp", "assets/images/acabado-2.webp", "assets/images/acabado-3.webp", "assets/images/acabado-4.webp"];
+for(const [data,id,label] of [[before,'before-list','Proceso de obra'],[after,'after-list','Acabados']])data.forEach((imagen,i)=>photoCard({imagen,titulo:label+' '+(i+1)},document.getElementById(id)));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.querySelector('.hero');
 const replay=document.querySelector('.replay-motion');
@@ -23,22 +26,11 @@ if('IntersectionObserver' in window&&!reduced.matches){
  new MutationObserver(()=>{planList.querySelectorAll('.plan-card:not(.reveal)').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*110+'ms';observer.observe(el)})}).observe(planList,{childList:true});
 }
 
-// V2.2: solicitud de cotización sin servidor.
-const quote=document.querySelector('#quote');
-quote.addEventListener('submit',async e=>{
- e.preventDefault();
- const d=new FormData(quote);
- const body=`Solicitud de cotización — Naffarrate Architecture\nNombre: ${d.get('nombre')}\nCorreo: ${d.get('correo')}\nTipo de proyecto: ${d.get('tipo')}\nDetalles: ${d.get('detalles')}`;
- const status=document.querySelector('#form-status');
- if(e.submitter?.value==='descargar'){
-  try {
-   const pdf=await generarSolicitudPDF(d);
-   const url=URL.createObjectURL(pdf);
-   const a=document.createElement('a');a.href=url;a.download='solicitud-naffarrate.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-   status.textContent='PDF preparado para descargar. No se ha enviado.';
-  } catch(error) { console.error(error); status.textContent='No fue posible generar el PDF. Intenta nuevamente.'; }
- }else{
-  const a=document.createElement('a');a.href='https://wa.me/524494951312?text='+encodeURIComponent(body);a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();
-  status.textContent='Revisa y envía tu solicitud en WhatsApp. No se envía automáticamente.';
- }
-});
+// PDF y envío: la selección de destinatario depende de WhatsApp.
+const quote=document.querySelector('#quote');const status=document.querySelector('#form-status');
+let cached=null,version=0;
+function prepare(){const v=++version;cached=null;if(!quote.checkValidity())return;generarSolicitudPDF(new FormData(quote)).then(pdf=>{if(v===version)cached=pdf;}).catch(()=>{});}
+quote.addEventListener('input',prepare);quote.addEventListener('change',prepare);
+function download(pdf){const url=URL.createObjectURL(pdf);const a=document.createElement('a');a.href=url;a.download='solicitud-naffarrate.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function chatLink(){const a=document.createElement('a');a.href='https://wa.me/524494951312?text='+encodeURIComponent('Hola, Arq. Mario Nafarrate. Adjunto mi solicitud de cotización en PDF.');a.target='_blank';a.rel='noopener';a.textContent='Abrir chat de WhatsApp ↗';status.append(' ',a);}
+quote.addEventListener('submit',async e=>{e.preventDefault();const isDownload=e.submitter?.value==='descargar';try{const pdf=cached||await generarSolicitudPDF(new FormData(quote));cached=pdf;if(isDownload){download(pdf);status.textContent='PDF preparado para descargar. No se ha enviado.';return;}const file=new File([pdf],'solicitud-naffarrate.pdf',{type:'application/pdf'});if(navigator.canShare?.({files:[file]})&&navigator.share){try{await navigator.share({files:[file],title:'Solicitud de cotización'});status.textContent='Archivo compartido con la aplicación seleccionada. Verifica el destinatario.';return;}catch(err){if(err.name==='AbortError'){status.textContent='Envío cancelado.';return;}}}download(pdf);status.textContent='PDF descargado. Abre el chat y adjunta el archivo manualmente.';chatLink();}catch(err){status.textContent='No fue posible generar el PDF. Intenta nuevamente.';}});
