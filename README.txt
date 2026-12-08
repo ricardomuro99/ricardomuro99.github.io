@@ -1,6 +1,6 @@
-NAFFARRATE A:chitect'ups — V2.4
+NAFFARRATE A:chitect'ups — V2.5
 Abrir index.html en Chrome. Para publicar, subir el contenido de esta carpeta (no la carpeta exterior ni el ZIP) a la raíz del repositorio GitHub Pages, conservando la estructura. Puede editarse en Notepad.
 Galerías: js/main.js y js/planos.js. Las imágenes Caxcan son visualizaciones conceptuales con IA; se recortó la franja superior en las copias de presentación. Los PDF originales no se modificaron. Planos de carácter referencial; requieren validación profesional antes de aplicación.
 El contador utiliza hits.sh y depende de disponibilidad externa. No mide personas únicas, puede incluir recargas y no recupera visitas históricas. Si falla, se muestra No disponible.
-El formulario genera PDF localmente. Para enviar: en equipos compatibles se abre el menú de compartir, seleccionar WhatsApp y Arq. Mario Nafarrate (+52 449 495 1312). No se puede preseleccionar automáticamente el destinatario de un archivo. Si no es compatible, se descarga el PDF y se muestra enlace al chat para adjuntarlo manualmente. No se guardan datos del formulario en un servidor. El PDF es imprimible, con texto rasterizado.
+El formulario genera PDF localmente. Para enviar: en equipos compatibles se abre el menú de compartir, seleccionar WhatsApp y Arq. Mario Nafarrate (+52.549 495 1312). No se puede preseleccionar automáticamente el destinatario de un archivo. Si no es compatible, se descarga el PDF y se muestra enlace al chat para adjuntarlo manualmente. No se guardan datos del formulario en un servidor. El PDF es imprimible, con texto rasterizado.
 Antes de publicar, comprobar autorización de imágenes y planos y revisar datos visibles. No se incorporaron archivos del enlace Drive no accesible.
